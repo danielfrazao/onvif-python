@@ -321,6 +321,3 @@ MIT, see [LICENSE](LICENSE). This project began as `goonvif`, later
 `use-go/onvif`, also distributed under the MIT License; that notice is retained in
 [LICENSE.MIT](LICENSE.MIT) and the files derived from it carry both notices in their
 headers. The Python port keeps the notices of the files it was translated from.
-
-`docs/` holds ONVIF's own specification and WSDL files, which remain under ONVIF's terms
-and are not covered by the MIT License of this repository.
