@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ontavu-onvif"
+version = "2.0.0"
+description = "ONVIF client for IP cameras: SOAP 1.2 with WS-Security, WS-Discovery, Profile S, pull-point events, and the onvif-cli tool. A Python port of github.com/ontavu/onvif/v2."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Video :: Capture",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+onvif-cli = "onvif.cli:main"
+onvif-codegen = "onvif.codegen:main"
+onvif-simulator = "onvif.simulator.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["onvif*"]
+
+[tool.setuptools.package-data]
+"onvif" = ["*/calls.txt", "sdk/profiles/*.profile", "xsd/onvif/*.xsd", "simulator/media/*.h264", "simulator/media/*.jpg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

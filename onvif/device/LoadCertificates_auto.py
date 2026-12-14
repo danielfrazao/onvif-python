@@ -1,0 +1,37 @@
+# Copyright (C) 2022-2026 Jean-Francois SMIGIELSKI
+#
+# SPDX-License-Identifier: MIT
+
+# Code generated : DO NOT EDIT.
+
+from __future__ import annotations
+
+from ..context import Context
+from ..goxml import struct, xf
+from ..networking import Client, read_and_parse
+from .types import LoadCertificates, LoadCertificatesResponse
+
+
+@struct
+class _Body:
+    LoadCertificatesResponse: LoadCertificatesResponse = xf(factory=LoadCertificatesResponse)
+
+
+@struct
+class _Envelope:
+    Header: _Empty = xf(factory=lambda: _Empty())
+    Body: _Body = xf(factory=_Body)
+
+
+@struct
+class _Empty:
+    pass
+
+
+def call_LoadCertificates(ctx: Context, dev: Client, request: LoadCertificates) -> LoadCertificatesResponse:
+    """Forward the call to dev.call_method(), then parse the payload of the reply as a
+    LoadCertificatesResponse."""
+    reply = _Envelope()
+    http_reply = dev.call_method(ctx, request)
+    read_and_parse(http_reply, reply, "LoadCertificates")
+    return reply.Body.LoadCertificatesResponse

@@ -1,0 +1,37 @@
+# Copyright (C) 2022-2026 Jean-Francois SMIGIELSKI
+#
+# SPDX-License-Identifier: MIT
+
+# Code generated : DO NOT EDIT.
+
+from __future__ import annotations
+
+from ..context import Context
+from ..goxml import struct, xf
+from ..networking import Client, read_and_parse
+from .types import StartSystemRestore, StartSystemRestoreResponse
+
+
+@struct
+class _Body:
+    StartSystemRestoreResponse: StartSystemRestoreResponse = xf(factory=StartSystemRestoreResponse)
+
+
+@struct
+class _Envelope:
+    Header: _Empty = xf(factory=lambda: _Empty())
+    Body: _Body = xf(factory=_Body)
+
+
+@struct
+class _Empty:
+    pass
+
+
+def call_StartSystemRestore(ctx: Context, dev: Client, request: StartSystemRestore) -> StartSystemRestoreResponse:
+    """Forward the call to dev.call_method(), then parse the payload of the reply as a
+    StartSystemRestoreResponse."""
+    reply = _Envelope()
+    http_reply = dev.call_method(ctx, request)
+    read_and_parse(http_reply, reply, "StartSystemRestore")
+    return reply.Body.StartSystemRestoreResponse
