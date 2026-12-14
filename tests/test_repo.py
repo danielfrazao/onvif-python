@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Daniel Frazão
 # Copyright (C) 2022-2026 Jean-Francois SMIGIELSKI
 #
 # SPDX-License-Identifier: MIT
@@ -12,7 +13,7 @@ import re
 
 from conftest import REPO
 
-NOTICE = "# Copyright (C) 2022-2026 Jean-Francois SMIGIELSKI\n#\n"
+NOTICE = "# Copyright (C) 2026 Daniel Frazão\n# Copyright (C) 2022-2026 Jean-Francois SMIGIELSKI\n#\n"
 PROVENANCE = ["onvif/xsd/__init__.py", "onvif/xsd/iso8601.py", "onvif/xsd/onvif/__init__.py",
               "onvif/device/types.py", "onvif/media/types.py", "onvif/ptz/types.py",
               "onvif/event/types.py", "onvif/event/operation.py", "onvif/imaging/types.py",

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Daniel Frazão
 # Copyright (C) 2022-2026 Jean-Francois SMIGIELSKI
 #
 # Portions of this file derive from the goonvif project, now use-go/onvif,
