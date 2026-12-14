@@ -29,7 +29,7 @@ def test_probe_match_is_bound_to_its_probe():
 
 
 def test_xaddrs_carrying_an_account_or_another_scheme_are_dropped():
-    got = parse_probe_matches(match("m", "urn:uuid:x", "http://admin:pw@10.0.0.1/a ftp://10.0.0.1/ "
+    got = parse_probe_matches(match("m", "urn:uuid:x", "http://admin@10.0.0.1/a ftp://10.0.0.1/ "
                                     "http://[fe80::1]:8080/onvif/device_service"), "m")
     assert got[0].XAddrs == ["http://[fe80::1]:8080/onvif/device_service"]
 

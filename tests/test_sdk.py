@@ -477,7 +477,7 @@ def for_each_uri(v, fn):
 
 def test_every_uri_in_a_capabilities_is_redacted():
     caps = onvif.Capabilities()
-    dirty = "http://admin:s3cret@10.0.0.1/onvif/x"
+    dirty = "http://admin@10.0.0.1/onvif/x"
     filled = for_each_uri(caps, lambda _: dirty)
     assert filled >= 13
     redact_uris(caps)

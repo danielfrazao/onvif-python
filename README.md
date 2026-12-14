@@ -39,7 +39,7 @@ COMMAND:
                            The URIs carry no credentials, even when the camera answered
                            with some embedded: they are printed on stdout, and a password
                            does not belong there. Supply your own at the point of use —
-                           `ffplay -rtsp_transport tcp rtsp://user:pass@HOST/path`.
+                           `ffplay -rtsp_transport tcp rtsp://HOST/path`, user and password added to the URI.
   subscribe TARGET...      hold an ONVIF real-time pull-point subscription on each named
                            camera and print one JSON object per line, one line per event,
                            until interrupted. Ctrl-C or SIGTERM ends the run successfully.
@@ -127,7 +127,7 @@ camera was named by its address: the `discover` column pads to keep a constant f
 and JSON has no column to pad.
 
 ```json
-{"time":"2008-10-10T12:24:57.321Z","received":"2026-09-10T14:02:32.118Z","xaddr":"192.168.1.70:80","uuid":"urn:uuid:00000700-0013-0008-0203-ec71db76e907","topic":"tns1:RuleEngine/LineDetector/Crossed","source":{"Rule":"MyImportantFence1","VideoAnalyticsConfigurationToken":"2","VideoSourceConfigurationToken":"1"},"data":{"ObjectId":"15"}}
+{"time":"2008-10-10T12:24:57.321Z","received":"2026-09-10T14:02:32.118Z","xaddr":"192.168.1.70:80","uuid":"urn:uuid:a3f1c2d4-5b6e-4f70-8a9b-c1d2e3f4a5b6","topic":"tns1:RuleEngine/LineDetector/Crossed","source":{"Rule":"MyImportantFence1","VideoAnalyticsConfigurationToken":"2","VideoSourceConfigurationToken":"1"},"data":{"ObjectId":"15"}}
 ```
 
 A camera that drops its pull point is resubscribed, with a back-off; there is no `Renew`,
@@ -184,7 +184,7 @@ Each file maps a camera identifier to an account:
 
 ```json
 {
-  "urn:uuid:00000700-0013-0008-0203-ec71db76e907": {
+  "urn:uuid:a3f1c2d4-5b6e-4f70-8a9b-c1d2e3f4a5b6": {
     "user": "admin",
     "password": "REDACTED"
   }

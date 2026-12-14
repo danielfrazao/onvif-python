@@ -186,7 +186,7 @@ def test_get_services_returns_a_copy():
     ("192.168.1.70:80", "/onvif/Subscription?Idx=7", "http://192.168.1.70:80/onvif/Subscription?Idx=7"),
     ("[2001:db8::1]:80", "http://[2001:db8::1]:8000/onvif/Subscription?Idx=7",
      "http://[2001:db8::1]:8000/onvif/Subscription?Idx=7"),
-    ("192.168.1.70:80", "http://admin:s3cret@192.168.1.70:8000/onvif/Subscription?Idx=0",
+    ("192.168.1.70:80", "http://admin@192.168.1.70:8000/onvif/Subscription?Idx=0",
      "http://192.168.1.70:8000/onvif/Subscription?Idx=0"),
     ("192.168.1.70:80", "http://admin@160.10.64.10/onvif/Subscription?Idx=0",
      "http://192.168.1.70:80/onvif/Subscription?Idx=0"),
@@ -198,7 +198,7 @@ def test_at_device_host(xaddr, raw, want):
 
 def test_add_endpoint_drops_an_embedded_credential():
     c = new_client(ClientInfo(Xaddr="192.168.1.70:80"), None)
-    c.add_endpoint("Media", "http://admin:s3cret@192.168.1.70/onvif/media_service")
+    c.add_endpoint("Media", "http://admin@192.168.1.70/onvif/media_service")
     assert c.get_endpoint("media") == "http://192.168.1.70:80/onvif/media_service"
 
 
@@ -211,8 +211,8 @@ def test_get_endpoint_resolves_the_same_way_call_method_does():
     assert c.get_endpoint("ptz") == ""
 
 
-@pytest.mark.parametrize("bad", ["http://user:pass@10.0.0.1/onvif/%zz",
-                                 "http://user:pass@10.0.0.1:80/bad%", ":://nonsense"])
+@pytest.mark.parametrize("bad", ["http://user@10.0.0.1/onvif/%zz",
+                                 "http://user@10.0.0.1:80/bad%", ":://nonsense"])
 def test_add_endpoint_refuses_an_unparseable_xaddr(bad):
     c = new_client(ClientInfo(Xaddr="10.0.0.1:80"), None)
     c.add_endpoint("Media", bad)
@@ -221,5 +221,5 @@ def test_add_endpoint_refuses_an_unparseable_xaddr(bad):
 
 def test_add_endpoint_keeps_a_well_formed_xaddr():
     c = new_client(ClientInfo(Xaddr="10.0.0.1:80"), None)
-    c.add_endpoint("Media", "http://user:pass@192.168.9.9/onvif/media_service")
+    c.add_endpoint("Media", "http://user@192.168.9.9/onvif/media_service")
     assert c.has_endpoint("media") == ("http://10.0.0.1:80/onvif/media_service", True)

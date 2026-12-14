@@ -106,7 +106,7 @@ def new_root_parser() -> argparse.ArgumentParser:
         description="Stream the events of the given cameras, one JSON object per line.\n\n"
                     + TARGET_HELP + "\n\n" + SUBSCRIBE_HELP,
         epilog="examples:\n  onvif-cli subscribe 192.168.1.70:80\n"
-               "  onvif-cli subscribe urn:uuid:00000700-0013-0008-0203-ec71db76e907 192.168.1.71:80\n"
+               "  onvif-cli subscribe urn:uuid:a3f1c2d4-5b6e-4f70-8a9b-c1d2e3f4a5b6 192.168.1.71:80\n"
                "  onvif-cli discover | awk '$3 != \"-\" { print $3 }' | xargs onvif-cli subscribe\n\n"
                + _PERSISTENT_HELP,
         formatter_class=fmt)
@@ -123,7 +123,7 @@ def new_root_parser() -> argparse.ArgumentParser:
         leaf = leaves.add_parser(
             use, aliases=aliases, help=short, description=short + ".\n\n" + TARGET_HELP,
             epilog=f"examples:\n  onvif-cli dump {use} 192.168.1.70:80\n"
-                   f"  onvif-cli dump {use} urn:uuid:00000700-0013-0008-0203-ec71db76e907\n\n"
+                   f"  onvif-cli dump {use} urn:uuid:a3f1c2d4-5b6e-4f70-8a9b-c1d2e3f4a5b6\n\n"
                    + _PERSISTENT_HELP,
             formatter_class=fmt)
         leaf.add_argument("target", metavar="TARGET")

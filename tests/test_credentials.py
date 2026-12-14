@@ -17,7 +17,7 @@ from onvif.credentials.store import MAX_FILE_BYTES, SUB_DIR, MapFS, NotExistErro
 from onvif.goerrors import errors_is
 from onvif.networking import ClientAuth
 
-BARE_A = "00000700-0013-0008-0203-ec71db76e907"
+BARE_A = "a3f1c2d4-5b6e-4f70-8a9b-c1d2e3f4a5b6"
 CAM_A = "urn:uuid:" + BARE_A
 CAM_B = "urn:uuid:04151400-0600-0000-0508-ec71db1a6512"
 CAM_C = "urn:uuid:08010013-1111-0206-0800-ec71dbe17a55"
@@ -35,7 +35,7 @@ def file(content, mode=0o600):
 
 @pytest.mark.parametrize("id", ["urn:uuid:" + BARE_A, "URN:UUID:" + BARE_A, "uuid:" + BARE_A,
                                 "UUID:" + BARE_A, BARE_A,
-                                "urn:uuid:00000700-0013-0008-0203-EC71DB76E907",
+                                "urn:uuid:A3F1C2D4-5B6E-4F70-8A9B-C1D2E3F4A5B6",
                                 "  urn:uuid:" + BARE_A + "  "])
 def test_canonical_id_accepts_every_form_of_the_endpoint_reference(id):
     assert canonical_id(id) == BARE_A

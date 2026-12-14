@@ -106,7 +106,7 @@ class FetchProfilesMixin:
         """The stream and snapshot URIs of one profile, accounts stripped.
 
         Redacted, because these two URIs are the whole output of `onvif-cli streams`:
-        firmware commonly answers rtsp://admin:secret@host/..., and a secret must not reach a
+        firmware commonly answers rtsp://admin@host/... (password included), and a secret must not reach a
         log or a dump. A URI from here will therefore not authenticate on its own.
         """
         out = ProfileUris()

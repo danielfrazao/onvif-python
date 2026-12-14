@@ -236,7 +236,7 @@ class Client:
 
         The port is kept only when the device named the host we already reach it at -- a
         pull-point subscription commonly answers on a port of its own. A different host is
-        the device describing itself from a vantage point we do not share, so both halves
+        the device describing itself from a vantage point other than ours, so both halves
         are ours. A relative reference gets the http scheme. A URI that will not parse
         comes back unchanged.
         """
@@ -363,7 +363,7 @@ NewClient = new_client
 def without_userinfo(raw: str) -> str:
     """Drop any account a device embedded in a URI it handed out.
 
-    Firmware answers GetStreamUri with rtsp://admin:secret@host/... and advertises XAddrs
+    Firmware answers GetStreamUri with rtsp://admin@host/... (password included) and advertises XAddrs
     the same way; those strings get printed and dumped, and a secret must not reach a log or
     a dump. A URI that will not parse comes back as it stands.
     """

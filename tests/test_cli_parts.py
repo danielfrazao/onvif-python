@@ -152,11 +152,11 @@ def encode_records(*records):
 
 def test_event_record_shape():
     want = ('{"time":"2008-10-10T12:24:57.321Z","received":"2026-09-10T14:02:32.118Z",'
-            '"xaddr":"192.168.1.70:80","uuid":"urn:uuid:00000700-0013-0008-0203-ec71db76e907",'
+            '"xaddr":"192.168.1.70:80","uuid":"urn:uuid:a3f1c2d4-5b6e-4f70-8a9b-c1d2e3f4a5b6",'
             '"topic":"tns1:RuleEngine/LineDetector/Crossed",'
             '"source":{"Rule":"MyImportantFence1","VideoAnalyticsConfigurationToken":"2",'
             '"VideoSourceConfigurationToken":"1"},"data":{"ObjectId":"15"}}\n')
-    dev = ClientInfo("192.168.1.70:80", "urn:uuid:00000700-0013-0008-0203-ec71db76e907")
+    dev = ClientInfo("192.168.1.70:80", "urn:uuid:a3f1c2d4-5b6e-4f70-8a9b-c1d2e3f4a5b6")
     assert encode_records(new_event_record(RECORDED_AT, dev, CROSSING)) == want
 
 
